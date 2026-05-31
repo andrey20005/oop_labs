@@ -25,9 +25,9 @@ public class ArrayStack<T> implements Stack<T> {
 
     @SuppressWarnings("unchecked")
     @Override
-    public T get(int i) throws NoSuchElementException {
-        if (size-i-1 < 0) throw new NoSuchElementException();
-        return (T) data[size-i-1];
+    public T get(int n) throws NoSuchElementException {
+        if (size-n-1 < 0) throw new NoSuchElementException();
+        return (T) data[size-n-1];
     }
 
     @SuppressWarnings("unchecked")
@@ -39,21 +39,11 @@ public class ArrayStack<T> implements Stack<T> {
 
     @Override
     public String toString() {
-        String res = "";
-        try {
-            T first = peek();
-            res += "[" + first.toString();
-        } catch (EmptyStackException e) {
-            return "[]";
+        if (size == 0) return "[]";
+        StringBuilder sb = new StringBuilder("[");
+        for (int i = size - 1; i >= 0; i--) {
+            sb.append(data[i]).append(i == 0 ? "]" : ", ");
         }
-        // return res;
-        int i = 1;
-        while (true) {
-            try {
-                res += ", " + get(i++).toString();
-            } catch (NoSuchElementException e) {
-                return res + "]";
-            }
-        }
+        return sb.toString();
     }
 }

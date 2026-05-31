@@ -8,8 +8,6 @@ from equipments.tower_shield import TowerShield
 from gladiator import Gladiator
 from rich.console import Console
 
-from attacks import Attack
-from utils import obj_print
 
 class Game:
     def __init__(self, gladiators: list[Gladiator]):

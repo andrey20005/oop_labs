@@ -5,7 +5,8 @@ public interface Stack<T> {
 
     public T pop() throws EmptyStackException;
 
-    public T get(int i) throws NoSuchElementException;
+    // получить n-ый элемент с конца. n=0 это самый верхний элемент
+    public T get(int n) throws NoSuchElementException;
 
     public default T peek() throws EmptyStackException {
         try { return get(0); }

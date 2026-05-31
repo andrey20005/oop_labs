@@ -1,0 +1,46 @@
+{
+    "folders": [
+        {
+            "name": "Root",
+            "path": "."
+        },
+        {
+            "path": "game"
+        },
+        {
+            "path": "lab1"
+        },
+        {
+            "path": "lab2"
+        },
+        {
+            "path": "lab3"
+        },
+        {
+            "path": "lab4"
+        },
+        {
+            "path": "lab5"
+        },
+        {
+            "path": "stack"
+        },
+        {
+            "path": "test5"
+        }
+    ],
+    "settings": {
+        "files.exclude": {
+            // "game/": true,
+            // "lab1/": true,
+            // "lab2/": true,
+            // "lab3/": true,
+            // "lab4/": true,
+            // "lab5/": true,
+            // "lab6/": true,
+            // "stack/": true,
+            // "t5/": true,
+            // "test5/": true
+        }
+    }
+}
