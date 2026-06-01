@@ -1,0 +1,13 @@
+site_name: Документация игры
+theme: material
+
+plugins:
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [.]
+          locale: ru
+          options:
+            summary: true
+            show_source: false
+            show_symbol_type_heading: true

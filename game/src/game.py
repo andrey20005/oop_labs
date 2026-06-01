@@ -1,15 +1,12 @@
 from typing import Optional
 
-from gladiator_interface import GladiatorInterface, EquipmentInterface, MoveInterface
+from game_interfaces import GladiatorInterface, EquipmentInterface, MoveInterface
 
 
 class Game[
     GlagiatorT: GladiatorInterface[MoveInterface, EquipmentInterface]
 ]:
     """Общий класс игровой базовой логики.
-
-    Поддерживает механику ходов вперед и назад (перемотку времени) за счет
-    методов apply() и undo() у интерфейса ходов.
 
     Attributes:
         g1 (GladiatorT): Первый гладиатор.
@@ -53,14 +50,14 @@ class Game[
             self.step += 1
         else:
             phase = self.step % 4
-            if phase == 0:    # ход первого гладиатора
-                move = self.g1.getMyNextMove(self.g2)
-            elif phase == 1:  # ход второго гладиатора
-                move = self.g2.getMyNextMove(self.g1)
-            elif phase == 2:  # пассивное действие первого гладиатора
+            if phase == 0:    # пассивное действие первого гладиатора
                 move = self.g1.getPassiveAction()
-            else:             # пссивное действие второго гладиатора 
+            elif phase == 1:  # ход первого гладиатора
+                move = self.g1.getMyNextMove(self.g2)
+            elif phase == 2:  # пассивное действие второго гладиатора
                 move = self.g2.getPassiveAction()
+            else:             # ход второго гладиатора 
+                move = self.g2.getMyNextMove(self.g1)
             
             self.moves.append(move)
             if move is not None:
@@ -68,16 +65,3 @@ class Game[
             self.step += 1
             return move 
 
-    def previous_step(self) -> None:
-        """Отменяет последний сделанный шаг (перемотка назад).
-
-        Raises:
-            IndexError: Если игра находится на самом первом шаге (step == 0).
-        """
-        if self.step <= 0:
-            raise IndexError("Невозможно сделать шаг назад: игра находится в начале")
-
-        self.step -= 1
-        move = self.moves[self.step]
-        if move is not None:
-            move.undo()

@@ -1,16 +1,23 @@
 [project]
 name = "game"
 version = "0.1.0"
-description = "Add your description here"
+description = "Игра про гладиаторов"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = []
 
 [dependency-groups]
 dev = [
+    "mkdocs-material>=9.7.6",
+    "mkdocstrings[python]>=1.0.4",
+    "pyright>=1.1.409",
     "ruff>=0.15.15",
 ]
 
 [tool.pyright]
 # typeCheckingMode = "off"
 typeCheckingMode = "strict"
+src = ["src"] 
+
+[tool.uv]
+environment = { PYTHONPATH = "src" }
