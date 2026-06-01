@@ -18,6 +18,3 @@ dev = [
 # typeCheckingMode = "off"
 typeCheckingMode = "strict"
 src = ["src"] 
-
-[tool.uv]
-environment = { PYTHONPATH = "src" }

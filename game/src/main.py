@@ -1,9 +1,16 @@
 from game import Game
+from gladiator import Gladiator
+from equipment import Weapon, Armor
 
 if __name__ == "__main__":
-    g1 = ...
+    g1 = Gladiator("Максимус", hp=40, strength=14, dexterity=15)
+    g1.armEquipment(Weapon("Гладиус", damage_sides=8, is_slashing=True))
+    g1.armEquipment(Armor("Кожаная броня", ac_bonus=2, damage_reduction=1))
+    g1.armEquipment(Armor("Круглый Щит", ac_bonus=2))
     
-    g2 = ...
+    g2 = Gladiator("Спартак", hp=45, strength=18, dexterity=10)
+    g2.armEquipment(Weapon("Огромный Молот", damage_sides=12, is_heavy=True))
+    g2.armEquipment(Armor("Полу-латы", ac_bonus=4, damage_reduction=2))
     
     game = Game(g1, g2)
     
