@@ -2,7 +2,7 @@ from __future__ import annotations
 from typing import List, TYPE_CHECKING
 
 from game_interfaces import EquipmentInterface, MoveInterface
-from moves import AttackMove, CompositeMove
+from moves import AttackMove, CompositeMove, DefensiveStanceMove, HeavyAttackMove
 
 if TYPE_CHECKING:
     from gladiator import Gladiator
@@ -41,7 +41,7 @@ class Armor(BaseEquipment):
 
 
 class Weapon(BaseEquipment):
-    def __init__(self, name: str, damage_sides: int, is_heavy: bool = False, is_slashing: bool = False, can_ignite: bool = False, is_twin: bool = False):
+    def __init__(self, name: str, damage_sides: int, is_heavy: bool = False, is_slashing: bool = False, can_ignite: bool = False, is_twin: bool = False, ac_bonus: int = 0, can_defend: bool = False, can_heavy_strike: bool = False):
         """
         Args:
             damage_sides: Кол-во граней кубика урона (напр 8 - это 1d8)
@@ -49,6 +49,9 @@ class Weapon(BaseEquipment):
             is_slashing: Режущее. При попадании накладывает Bleeding.
             can_ignite: Огненное. При крит. успехе вешает Burning.
             is_twin: Означает Парные клинки. Удар будет двойным.
+            ac_bonus: Пассивный бонус к защите.
+            can_defend: Может ли вставать в защитную позицию.
+            can_heavy_strike: Может ли наносить двойной силовый урон с вероятностью промаха.
         """
         super().__init__(name)
         self.damage_sides = damage_sides
@@ -56,11 +59,26 @@ class Weapon(BaseEquipment):
         self.is_slashing = is_slashing
         self.can_ignite = can_ignite
         self.is_twin = is_twin
+        self.ac_bonus = ac_bonus
+        self.can_defend = can_defend
+        self.can_heavy_strike = can_heavy_strike
+
+    def get_ac_bonus(self) -> int:
+        return self.ac_bonus
 
     def get_available_attacks(self, attacker: Gladiator, defender: Gladiator) -> List[MoveInterface]:
+        attacks: List[MoveInterface] = []
         if self.is_twin:
             move1 = AttackMove(attacker, defender, self._name + " (Лев)", self.damage_sides, self.is_heavy, self.is_slashing, self.can_ignite)
             move2 = AttackMove(attacker, defender, self._name + " (Прав)", self.damage_sides, self.is_heavy, self.is_slashing, self.can_ignite)
-            return [CompositeMove([move1, move2])]
+            attacks.append(CompositeMove([move1, move2]))
         else:
-            return [AttackMove(attacker, defender, self._name, self.damage_sides, self.is_heavy, self.is_slashing, self.can_ignite)]
+            attacks.append(AttackMove(attacker, defender, self._name, self.damage_sides, self.is_heavy, self.is_slashing, self.can_ignite))
+            
+        if self.can_defend:
+            attacks.append(DefensiveStanceMove(attacker, self._name))
+            
+        if self.can_heavy_strike:
+            attacks.append(HeavyAttackMove(attacker, defender, self._name, self.damage_sides, self.is_heavy, self.is_slashing, self.can_ignite))
+            
+        return attacks

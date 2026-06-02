@@ -7,8 +7,8 @@ if TYPE_CHECKING:
 
 class StatusEffect(ABC):
     def __init__(self, name: str, duration: int):
-        self.name = name
-        self.duration = duration
+        self.name: str = name
+        self.duration: int = duration
 
     @abstractmethod
     def on_passive_tick(self, gladiator: Gladiator) -> tuple[str, str]:
@@ -20,6 +20,22 @@ class StatusEffect(ABC):
 
     def can_act(self) -> bool:
         return True
+
+    def get_ac_bonus(self) -> int:
+        return 0
+
+class DefensiveStance(StatusEffect):
+    def __init__(self):
+        super().__init__("DefensiveStance", duration=1)
+
+    def on_passive_tick(self, gladiator: Gladiator) -> tuple[str, str]:
+        self.duration -= 1
+        plain = f"[{gladiator.getName()}] выходит из защитной стойки."
+        colorful = f"[\033[96m{gladiator.getName()}\033[0m] \033[90mвыходит из защитной стойки\033[0m."
+        return plain, colorful
+
+    def get_ac_bonus(self) -> int:
+        return 4
 
 class Burning(StatusEffect):
     def __init__(self, strength: int = 3):

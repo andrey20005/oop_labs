@@ -37,12 +37,11 @@ class Gladiator(GladiatorInterface[MoveInterface, EquipmentInterface]):
         self.hp = max(0, self.hp - amount)
 
     def add_status(self, effect: StatusEffect) -> None:
-        if effect.name == "Burning":
+        if isinstance(effect, Burning):
             for e in self.statuses:
-                if e.name == "Burning":
+                if isinstance(e, Burning):
                     e.duration = max(e.duration, effect.duration)
-                    if hasattr(e, 'strength') and hasattr(effect, 'strength'):
-                        e.strength = max(e.strength, getattr(effect, 'strength'))
+                    e.strength = max(e.strength, effect.strength)
                     return
         # Для других статусов (в т.ч. Bleeding) просто добавляем новый (стакаются)
         self.statuses.append(effect)
@@ -52,7 +51,7 @@ class Gladiator(GladiatorInterface[MoveInterface, EquipmentInterface]):
 
     def get_ac(self) -> int:
         base_ac = 10 + self.get_dexterity_modifier()
-        return base_ac + sum(e.get_ac_bonus() for e in self.equipment)
+        return base_ac + sum(e.get_ac_bonus() for e in self.equipment) + sum(s.get_ac_bonus() for s in self.statuses)
 
     def get_damage_reduction(self) -> int:
         return sum(e.get_damage_reduction() for e in self.equipment)
@@ -68,8 +67,9 @@ class Gladiator(GladiatorInterface[MoveInterface, EquipmentInterface]):
             return None
         return PassiveMove(self)
 
-
-    def getMyNextMove(self, enemy: Gladiator) -> Optional[MoveInterface]:
+    def getMyNextMove(self, enemy: GladiatorInterface[MoveInterface, EquipmentInterface]) -> Optional[MoveInterface]:
+        if not isinstance(enemy, Gladiator):
+            return None
         if not self.isAlive():
             return None
 
