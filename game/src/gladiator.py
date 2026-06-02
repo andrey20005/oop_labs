@@ -37,7 +37,7 @@ class Gladiator(GladiatorInterface[MoveInterface, EquipmentInterface]):
         self.hp = max(0, self.hp - amount)
 
     def add_status(self, effect: StatusEffect) -> None:
-        if isinstance(effect, Burning):
+        if isinstance(effect, Burning): # отвратительно, логика эфекта в гладиаторе 
             for e in self.statuses:
                 if isinstance(e, Burning):
                     e.duration = max(e.duration, effect.duration)

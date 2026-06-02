@@ -45,20 +45,29 @@ class GladiatorInterface[MoveT: MoveInterface, EquipT: EquipmentInterface](ABC):
 
     @abstractmethod
     def getName(self) -> str:
+        """Имя гладиатора"""
         pass
 
     @abstractmethod
     def getMyNextMove(self, enemy: Self) -> Optional[MoveT]:
+        """Сделать следующий ход."""
         pass
 
     @abstractmethod
     def getPassiveAction(self) -> Optional[MoveT]:
+        """Сделать следующие пасивное действие. Обновление состояние со временем."""
         pass
 
     @abstractmethod
     def isAlive(self) -> bool:
+        """Жив ли персонаж."""
         pass
 
     @abstractmethod
     def armEquipment(self, equipment: EquipT) -> None:
+        """Надеть новое снаряжение.
+        
+        Attributes:
+            equipment (EquipT): Новое снаряжение.
+        """
         pass

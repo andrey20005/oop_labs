@@ -1,12 +1,10 @@
 from __future__ import annotations
-from typing import List, TYPE_CHECKING
+from typing import List
 
 from game_interfaces import MoveInterface
 from dice import DiceRoll
 from effects import Bleeding, Prone, Burning, OffBalance, DefensiveStance, StatusEffect
-
-if TYPE_CHECKING:
-    from gladiator import Gladiator
+from gladiator import Gladiator
 
 class AttackMove(MoveInterface):
     def __init__(self, attacker: Gladiator, defender: Gladiator, weapon_name: str, damage_sides: int, is_heavy: bool, is_slashing: bool, can_ignite: bool):

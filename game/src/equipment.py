@@ -41,7 +41,12 @@ class Armor(BaseEquipment):
 
 
 class Weapon(BaseEquipment):
-    def __init__(self, name: str, damage_sides: int, is_heavy: bool = False, is_slashing: bool = False, can_ignite: bool = False, is_twin: bool = False, ac_bonus: int = 0, can_defend: bool = False, can_heavy_strike: bool = False):
+    def __init__(
+            self, name: str, damage_sides: int, is_heavy: bool = False, 
+            is_slashing: bool = False, can_ignite: bool = False, 
+            is_twin: bool = False, ac_bonus: int = 0, 
+            can_defend: bool = False, can_heavy_strike: bool = False
+            ):
         """
         Args:
             damage_sides: Кол-во граней кубика урона (напр 8 - это 1d8)
