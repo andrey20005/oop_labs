@@ -27,7 +27,6 @@ class DiceRoll:
         self.quality: int = quality
         self.modif: int = modif
         self.is_roll: bool = False
-        self._last: int = 0
         self._last_dice_only: int = 0
     
     @property
@@ -109,4 +108,4 @@ class DiceRoll:
                 res.append(f"q+{self.modif}" if self.modif > 0 else f"q{self.modif}")
             return f"D{self.sides}({" ".join(res)})"
         else:
-            return f"D{self.sides}({self.last})"
+            return f"D{self.sides}({self.last}+{self.modif})"
