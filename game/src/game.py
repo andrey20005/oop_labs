@@ -43,25 +43,19 @@ class Game[
         if self.step >= self.max_steps: 
             raise ValueError("максимум шагов превышен")
         
-        if self.step < len(self.moves):
-            move = self.moves[self.step]
-            if move is not None: 
-                move.apply()
-            self.step += 1
-        else:
-            phase = self.step % 4
-            if phase == 0:    # пассивное действие первого гладиатора
-                move = self.g1.getPassiveAction()
-            elif phase == 1:  # ход первого гладиатора
-                move = self.g1.getMyNextMove(self.g2)
-            elif phase == 2:  # пассивное действие второго гладиатора
-                move = self.g2.getPassiveAction()
-            else:             # ход второго гладиатора 
-                move = self.g2.getMyNextMove(self.g1)
-            
-            self.moves.append(move)
-            if move is not None:
-                move.apply()
-            self.step += 1
-            return move 
+        phase = self.step % 4
+        if phase == 0:    # пассивное действие первого гладиатора
+            move = self.g1.getPassiveAction()
+        elif phase == 1:  # ход первого гладиатора
+            move = self.g1.getMyNextMove(self.g2)
+        elif phase == 2:  # пассивное действие второго гладиатора
+            move = self.g2.getPassiveAction()
+        else:             # ход второго гладиатора 
+            move = self.g2.getMyNextMove(self.g1)
+        
+        self.moves.append(move)
+        if move is not None:
+            move.apply()
+        self.step += 1
+        return move 
 
