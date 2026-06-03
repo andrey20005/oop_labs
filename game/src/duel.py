@@ -1,13 +1,20 @@
-from game import Game
-from gladiator import Gladiator
+from typing import Any
 
-def run_duel(game: Game[Gladiator], is_print: bool = True) -> None:
+from game import Game
+from game_interfaces import GladiatorInterface
+
+def run_duel[GladiatorT: GladiatorInterface[Any, Any]](
+        g1: GladiatorT, 
+        g2: GladiatorT, 
+        is_print: bool = True
+        ) -> None:
     """Провести дуэль между гладиаторами.
 
     Attributes: 
-        game (Game[Gladiator]): экземпляр игры с гладиаторами.
+        g1 (GladiatorT)
         is_print (bool): нужно ли печатать ведение боя.
     """
+    game = Game(g1, g2)
     if is_print:
         print(f"--- НАЧАЛО БОЯ: {game.g1.getName()} VS {game.g2.getName()} ---")
         title = f"        {game.g1} | {game.g2}        "

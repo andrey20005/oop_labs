@@ -1,6 +1,8 @@
 from abc import ABC, abstractmethod
 from typing import Optional, Self
 
+from strip_ansi import strip_ansi # type: ignore[reportMissingTypeStubs]
+
 
 class MoveInterface(ABC):
     """Интерфейс для реализации игровых ходов гладиатора.
@@ -15,17 +17,18 @@ class MoveInterface(ABC):
         Если в действии есть какая-то случайность она должны быть решена до этого.
         """
         pass
-
-    @abstractmethod
-    def __str__(self) -> str:
-        """Краткое однострочное текстовое представление хода."""
-        pass
-
+    
     @abstractmethod
     def to_colorful_str(self) -> str:
         """Краткое однострочное текстовое представление хода c подсветкой ключевых слов с помощью escape кодов. 
+        
+        При правильной реализации метод __str__ должен возвращать это но без escape code.
         """
         pass
+
+    def __str__(self) -> str:
+        """Краткое однострочное текстовое представление хода."""
+        return strip_ansi(self.to_colorful_str()) 
 
 
 class EquipmentInterface(ABC):
