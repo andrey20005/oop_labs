@@ -3,7 +3,7 @@ from typing import Any
 from game import Game
 from game_interfaces import GladiatorInterface
 
-def run_duel[GladiatorT: GladiatorInterface[Any, Any]](
+def run_duel[GladiatorT: GladiatorInterface[Any, Any, Any]](
         g1: GladiatorT, 
         g2: GladiatorT, 
         is_print: bool = True
@@ -16,14 +16,14 @@ def run_duel[GladiatorT: GladiatorInterface[Any, Any]](
     """
     game = Game(g1, g2)
     if is_print:
-        print(f"--- НАЧАЛО БОЯ: {game.g1.getName()} VS {game.g2.getName()} ---")
+        print(f"--- НАЧАЛО БОЯ: {game.g1.get_name()} VS {game.g2.get_name()} ---")
         title = f"        {game.g1} | {game.g2}        "
         print("-" * len(title))
         print(title)
         print("-" * len(title))
         print()
     
-    while game.g1.isAlive() and game.g2.isAlive():
+    while game.g1.is_alive() and game.g2.is_alive():
         move = game.next_step()
         if is_print:
             if move is not None:
@@ -42,10 +42,10 @@ def run_duel[GladiatorT: GladiatorInterface[Any, Any]](
 
     if is_print:
         print("\n--- БОЙ ОКОНЧЕН ---")
-        if game.g1.isAlive():
-            print(f"\033[92mПобедил {game.g1.getName()}!\033[0m")
-        elif game.g2.isAlive():
-            print(f"\033[92mПобедил {game.g2.getName()}!\033[0m")
+        if game.g1.is_alive():
+            print(f"\033[92mПобедил {game.g1.get_name()}!\033[0m")
+        elif game.g2.is_alive():
+            print(f"\033[92mПобедил {game.g2.get_name()}!\033[0m")
         else:
             print("\033[93mНичья, оба погибли!\033[0m")
         print()

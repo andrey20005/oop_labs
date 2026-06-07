@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from typing import Optional, Self
+from typing import Optional
 
 from strip_ansi import strip_ansi # type: ignore[reportMissingTypeStubs]
 
@@ -35,39 +35,39 @@ class EquipmentInterface(ABC):
     """Интерфейс для экипировки или снаряжения гладиатора."""
 
     @abstractmethod
-    def getName(self) -> str:
+    def get_name(self) -> str:
         """Возвращает название предмета экипировки."""
         pass
 
 
-class GladiatorInterface[MoveT: MoveInterface, EquipT: EquipmentInterface](ABC):
+class GladiatorInterface[MoveT: MoveInterface, EquipT: EquipmentInterface, OpponentT: GladiatorInterface](ABC):
     """Интерфейс сущности гладиатора на арене.
 
     Generic интерфейс задаёт типы ходов и экипировки для реализаций.
     """
 
     @abstractmethod
-    def getName(self) -> str:
+    def get_name(self) -> str:
         """Имя гладиатора"""
         pass
 
     @abstractmethod
-    def getMyNextMove(self, enemy: Self) -> Optional[MoveT]:
+    def get_my_next_move(self, opponent: OpponentT) -> Optional[MoveT]:
         """Сделать следующий ход."""
         pass
 
     @abstractmethod
-    def getPassiveAction(self) -> Optional[MoveT]:
+    def get_passive_action(self) -> Optional[MoveT]:
         """Сделать следующие пасивное действие. Обновление состояние со временем."""
         pass
 
     @abstractmethod
-    def isAlive(self) -> bool:
+    def is_alive(self) -> bool:
         """Жив ли персонаж."""
         pass
 
     @abstractmethod
-    def armEquipment(self, equipment: EquipT) -> None:
+    def arm_equipment(self, equipment: EquipT) -> None:
         """Надеть новое снаряжение.
         
         Attributes:

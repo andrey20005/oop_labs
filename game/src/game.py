@@ -1,10 +1,10 @@
-from typing import Optional
+from typing import Any, Optional
 
-from game_interfaces import GladiatorInterface, EquipmentInterface, MoveInterface
+from game_interfaces import GladiatorInterface, MoveInterface
 
 
 class Game[
-    GlagiatorT: GladiatorInterface[MoveInterface, EquipmentInterface]
+    GlagiatorT: GladiatorInterface[Any, Any, Any]
 ]:
     """Общий класс игровой базовой логики.
 
@@ -45,13 +45,13 @@ class Game[
         
         phase = self.step % 4
         if phase == 0:    # пассивное действие первого гладиатора
-            move = self.g1.getPassiveAction()
+            move = self.g1.get_passive_action()
         elif phase == 1:  # ход первого гладиатора
-            move = self.g1.getMyNextMove(self.g2)
+            move = self.g1.get_my_next_move(self.g2)
         elif phase == 2:  # пассивное действие второго гладиатора
-            move = self.g2.getPassiveAction()
+            move = self.g2.get_passive_action()
         else:             # ход второго гладиатора 
-            move = self.g2.getMyNextMove(self.g1)
+            move = self.g2.get_my_next_move(self.g1)
         
         self.moves.append(move)
         if move is not None:
